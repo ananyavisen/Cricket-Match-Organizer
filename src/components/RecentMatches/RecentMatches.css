@@ -1,0 +1,168 @@
+/* ══════════════════════════════
+   RECENT MATCHES  —  white card
+══════════════════════════════ */
+.recent-matches {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ── */
+.recent-matches__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-light);
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.recent-matches__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.recent-matches__subtitle {
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+}
+
+.recent-matches__view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  transition: var(--transition);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.recent-matches__view-all:hover {
+  background: var(--forest-50);
+  border-color: var(--forest-200);
+  color: var(--forest-700);
+}
+
+/* ── Empty state ── */
+.recent-matches__empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  text-align: center;
+  margin-top: 20px;
+  border-radius: var(--radius-md);
+  /* Subtle cricket-pitch inspired dashed border */
+  border: 1.5px dashed var(--border);
+  background: var(--bg-subtle);
+}
+
+/* Cricket ball icon graphic */
+.recent-matches__empty-icon {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--forest-50);
+  border: 1.5px solid var(--forest-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--forest-400);
+  margin-bottom: 18px;
+  animation: float 3.5s ease-in-out infinite;
+}
+
+/* Cricket-stitch lines on the icon circle */
+.recent-matches__empty-icon::before,
+.recent-matches__empty-icon::after {
+  content: '';
+  position: absolute;
+  border: 1.5px solid var(--forest-200);
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+.recent-matches__empty-icon::before {
+  width: 80px;
+  height: 80px;
+  animation: ripple 3.5s ease-in-out infinite;
+}
+
+.recent-matches__empty-icon::after {
+  width: 96px;
+  height: 96px;
+  animation: ripple 3.5s ease-in-out infinite 0.4s;
+  opacity: 0.3;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+@keyframes ripple {
+  0%, 100% { transform: scale(1); opacity: 0.4; }
+  50%       { transform: scale(1.05); opacity: 0.1; }
+}
+
+.recent-matches__empty-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 7px;
+}
+
+.recent-matches__empty-desc {
+  font-size: 12.5px;
+  color: var(--text-tertiary);
+  line-height: 1.65;
+  max-width: 280px;
+}
+
+.recent-matches__empty-desc strong {
+  color: var(--forest-600);
+  font-weight: 600;
+}
+
+/* Pulsing dots */
+.recent-matches__empty-dots {
+  display: flex;
+  gap: 5px;
+  margin-top: 20px;
+}
+
+.recent-matches__empty-dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--forest-300);
+  opacity: 0.4;
+  animation: dots-pulse 1.6s ease-in-out infinite;
+}
+
+.recent-matches__empty-dots span:nth-child(2) { animation-delay: 0.3s; }
+.recent-matches__empty-dots span:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes dots-pulse {
+  0%, 100% { opacity: 0.25; transform: scale(1); }
+  50%       { opacity: 0.8;  transform: scale(1.35); }
+}

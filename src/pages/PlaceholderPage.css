@@ -1,0 +1,67 @@
+/* ══════════════════════════════
+   PLACEHOLDER PAGE  —  light
+══════════════════════════════ */
+.placeholder-page {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  min-height: 0;
+  background: var(--bg-page);
+}
+
+.placeholder-page__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 340px;
+}
+
+.placeholder-page__icon {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-lg);
+  background: var(--forest-50);
+  border: 1.5px solid var(--forest-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--forest-500);
+  margin-bottom: 22px;
+  animation: float-ph 3.5s ease-in-out infinite;
+}
+
+@keyframes float-ph {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+.placeholder-page__title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+}
+
+.placeholder-page__desc {
+  font-size: 13.5px;
+  color: var(--text-tertiary);
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+.placeholder-page__badge {
+  display: inline-flex;
+  padding: 6px 18px;
+  border-radius: 99px;
+  background: var(--forest-50);
+  border: 1px solid var(--forest-100);
+  color: var(--forest-700);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}

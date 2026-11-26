@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* ── Forest green palette ── */
+  --forest-950: #0d1f14;
+  --forest-900: #132a1b;
+  --forest-800: #1a3625;
+  --forest-700: #1f4530;
+  --forest-600: #25543a;
+  --forest-500: #2d6a4a;
+  --forest-400: #3a8460;
+  --forest-300: #52a67a;
+  --forest-200: #80c49d;
+  --forest-100: #b8dfc9;
+  --forest-50:  #eaf4ee;
+
+  /* ── Neutrals (warm off-white) ── */
+  --bg-page:    #f4f5f7;
+  --bg-surface: #ffffff;
+  --bg-subtle:  #f9fafb;
+  --bg-muted:   #f1f3f5;
+
+  --border:       #e4e7ec;
+  --border-light: #eef0f3;
+
+  --text-primary:   #111827;
+  --text-secondary: #4b5563;
+  --text-tertiary:  #9ca3af;
+  --text-inverse:   #ffffff;
+
+  /* ── Accent colours ── */
+  --accent-amber:  #f59e0b;
+  --accent-orange: #f97316;
+  --accent-sky:    #0ea5e9;
+  --accent-violet: #8b5cf6;
+
+  /* ── Shadows (light-mode) ── */
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.1),  0 2px 6px rgba(0,0,0,0.05);
+
+  /* ── Radii ── */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* ── Transitions ── */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition:      all 0.18s var(--ease);
+  --transition-slow: all 0.3s  var(--ease);
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--forest-200); }
+
+button { cursor: pointer; }
