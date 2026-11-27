@@ -36,27 +36,16 @@
   color: var(--text-tertiary);
 }
 
-.recent-matches__view-all {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 12px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--bg-surface);
-  color: var(--text-secondary);
+.recent-matches__count {
   font-size: 12px;
-  font-weight: 500;
-  font-family: inherit;
-  transition: var(--transition);
+  font-weight: 600;
+  color: var(--text-tertiary);
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 3px 10px;
   white-space: nowrap;
   flex-shrink: 0;
-}
-
-.recent-matches__view-all:hover {
-  background: var(--forest-50);
-  border-color: var(--forest-200);
-  color: var(--forest-700);
 }
 
 /* ── Empty state ── */
@@ -70,12 +59,10 @@
   text-align: center;
   margin-top: 20px;
   border-radius: var(--radius-md);
-  /* Subtle cricket-pitch inspired dashed border */
   border: 1.5px dashed var(--border);
   background: var(--bg-subtle);
 }
 
-/* Cricket ball icon graphic */
 .recent-matches__empty-icon {
   position: relative;
   width: 64px;
@@ -91,7 +78,6 @@
   animation: float 3.5s ease-in-out infinite;
 }
 
-/* Cricket-stitch lines on the icon circle */
 .recent-matches__empty-icon::before,
 .recent-matches__empty-icon::after {
   content: '';
@@ -120,7 +106,7 @@
 }
 
 @keyframes ripple {
-  0%, 100% { transform: scale(1); opacity: 0.4; }
+  0%, 100% { transform: scale(1);    opacity: 0.4; }
   50%       { transform: scale(1.05); opacity: 0.1; }
 }
 
@@ -143,7 +129,6 @@
   font-weight: 600;
 }
 
-/* Pulsing dots */
 .recent-matches__empty-dots {
   display: flex;
   gap: 5px;
@@ -163,6 +148,97 @@
 .recent-matches__empty-dots span:nth-child(3) { animation-delay: 0.6s; }
 
 @keyframes dots-pulse {
-  0%, 100% { opacity: 0.25; transform: scale(1); }
+  0%, 100% { opacity: 0.25; transform: scale(1);    }
   50%       { opacity: 0.8;  transform: scale(1.35); }
 }
+
+/* ── Match rows (live data) ── */
+.recent-matches__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: 10px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.rm-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--border-light);
+  transition: var(--transition);
+}
+
+.rm-row:last-child { border-bottom: none; }
+.rm-row:hover { background: var(--bg-subtle); border-radius: var(--radius-xs); }
+
+.rm-row__teams {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.rm-row__team {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rm-row__vs {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--forest-500);
+  background: var(--forest-50);
+  border: 1px solid var(--forest-100);
+  border-radius: 99px;
+  padding: 1px 6px;
+  flex-shrink: 0;
+}
+
+.rm-row__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.rm-row__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.rm-row__venue {
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Status pills */
+.rm-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  border: 1px solid;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.rm-status--upcoming  { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+.rm-status--ongoing   { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+.rm-status--completed { background: var(--forest-50); color: var(--forest-700); border-color: var(--forest-100); }

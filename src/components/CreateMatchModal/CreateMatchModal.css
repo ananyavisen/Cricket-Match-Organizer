@@ -1,0 +1,67 @@
+/* ══════════════════════════════
+   CREATE MATCH MODAL EXTRAS
+   (base modal / form styles live in AddPlayerModal.css)
+══════════════════════════════ */
+
+/* Wider panel for the match form */
+.modal--match {
+  max-width: 560px;
+}
+
+/* ── No-teams warning banner ── */
+.match-no-teams-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  background: #fff8ed;
+  border-bottom: 1px solid #fed7aa;
+  color: #92400e;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+/* ── VS decorative divider ── */
+.match-vs-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: -4px 0;
+}
+
+.match-vs-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border-light);
+}
+
+.match-vs-badge {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--forest-500);
+  background: var(--forest-50);
+  border: 1px solid var(--forest-100);
+  border-radius: 99px;
+  padding: 2px 10px;
+}
+
+/* ── Toss section ── */
+.match-toss-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+}
+
+.match-toss-heading {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}

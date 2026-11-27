@@ -1,0 +1,402 @@
+/* ══════════════════════════════
+   MATCHES PAGE
+══════════════════════════════ */
+.matches-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px 32px;
+  overflow-y: auto;
+  min-height: 0;
+  background: var(--bg-page);
+}
+
+/* ── Header ── */
+.matches-page__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.matches-page__title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.matches-page__subtitle {
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+/* Create button */
+.create-match-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--forest-700);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.create-match-btn:hover {
+  background: var(--forest-600);
+  box-shadow: 0 2px 8px rgba(26, 54, 37, 0.2);
+}
+
+.create-match-btn:active { transform: scale(0.98); }
+
+/* ── Filter pills ── */
+.matches-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* reuse .filter-pill from PlayersPage.css;
+   override / extend with count badge here */
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filter-pill:hover {
+  border-color: var(--forest-200);
+  color: var(--forest-700);
+  background: var(--forest-50);
+}
+
+.filter-pill--active {
+  background: var(--forest-700);
+  border-color: var(--forest-700);
+  color: #fff;
+  font-weight: 600;
+}
+
+.filter-pill--active:hover {
+  background: var(--forest-600);
+  border-color: var(--forest-600);
+}
+
+.filter-pill__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 99px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: rgba(0,0,0,0.08);
+}
+
+.filter-pill--active .filter-pill__count {
+  background: rgba(255,255,255,0.22);
+}
+
+/* ── Empty state ── */
+.matches-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  text-align: center;
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+}
+
+.matches-empty__icon {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-lg);
+  background: var(--forest-50);
+  border: 1px solid var(--forest-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--forest-400);
+  margin-bottom: 16px;
+}
+
+.matches-empty__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.matches-empty__desc {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  line-height: 1.6;
+}
+
+.matches-empty__desc strong {
+  color: var(--forest-600);
+  font-weight: 600;
+}
+
+/* ── Match card list ── */
+.matches-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Individual match card ── */
+.match-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: var(--transition-slow);
+}
+
+.match-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+/* Top row */
+.match-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Teams */
+.match-card__teams {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.match-card__team-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.match-card__vs {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--forest-500);
+  background: var(--forest-50);
+  border: 1px solid var(--forest-100);
+  border-radius: 99px;
+  padding: 2px 9px;
+  flex-shrink: 0;
+}
+
+.match-card__top-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Status badge */
+.match-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  border: 1px solid;
+}
+
+.status--upcoming  { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+.status--ongoing   { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+.status--completed { background: var(--forest-50); color: var(--forest-700); border-color: var(--forest-100); }
+
+/* Delete button */
+.match-card__delete {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.match-card__delete:hover {
+  background: #fff1f2;
+  border-color: #fecdd3;
+  color: #dc2626;
+}
+
+/* Meta info row */
+.match-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.match-card__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.match-card__meta-sep { color: var(--border); }
+
+/* Toss info */
+.match-card__toss {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xs);
+  padding: 7px 11px;
+}
+
+.match-card__toss strong { color: var(--text-primary); }
+
+/* Squad counts */
+.match-card__squads {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.match-card__squad {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 12px;
+  gap: 8px;
+}
+
+.match-card__squad:first-child { background: var(--bg-subtle); }
+.match-card__squad:last-child  { background: var(--bg-muted);  }
+
+.match-card__squad-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.match-card__squad-count {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.match-card__squad-divider {
+  width: 1px;
+  align-self: stretch;
+  background: var(--border-light);
+}
+
+/* ── Bottom row (squads + score button) ── */
+.match-card__bottom {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.match-card__squads {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* Score / Resume button */
+.match-card__score-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--forest-700);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.match-card__score-btn:hover {
+  background: var(--forest-600);
+  box-shadow: 0 2px 8px rgba(26, 54, 37, 0.2);
+}
+
+.match-card__score-btn:active { transform: scale(0.97); }
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+  .matches-page { padding: 20px 16px; }
+  .match-card__teams { flex-wrap: wrap; }
+  .match-card__bottom { flex-direction: column; }
+  .match-card__score-btn { width: 100%; justify-content: center; height: 36px; }
+}

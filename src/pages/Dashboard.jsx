@@ -4,20 +4,25 @@ import QuickActions from '../components/QuickActions/QuickActions';
 import RecentMatches from '../components/RecentMatches/RecentMatches';
 import './Dashboard.css';
 
-const STATS = [
-  { icon: Trophy,       label: 'Total Matches',     value: '0', color: 'green',  trend: 'All time'  },
-  { icon: Zap,          label: 'Upcoming Matches',   value: '0', color: 'gold',   trend: 'Scheduled' },
-  { icon: Swords,       label: 'Ongoing Matches',    value: '0', color: 'orange', trend: 'Live now'  },
-  { icon: CheckCircle2, label: 'Completed Matches',  value: '0', color: 'blue',   trend: 'Finished'  },
-];
-
 const QUICK_ACTIONS = [
-  { icon: Swords, label: 'Create Match', description: 'Set up a new cricket match', color: 'green',  actionId: 'create-match'  },
-  { icon: Users,  label: 'Add Player',   description: 'Register a new player',      color: 'blue',   actionId: 'add-player'    },
-  { icon: Shield, label: 'Create Team',  description: 'Build a new team roster',    color: 'purple', actionId: 'create-team'   },
+  { icon: Swords, label: 'Create Match', description: 'Set up a new cricket match', color: 'green',  actionId: 'create-match' },
+  { icon: Users,  label: 'Add Player',   description: 'Register a new player',      color: 'blue',   actionId: 'add-player'   },
+  { icon: Shield, label: 'Create Team',  description: 'Build a new team roster',    color: 'purple', actionId: 'create-team'  },
 ];
 
-export default function Dashboard({ onAction }) {
+export default function Dashboard({ onAction, matches = [] }) {
+  const total     = matches.length;
+  const upcoming  = matches.filter((m) => m.status === 'upcoming').length;
+  const ongoing   = matches.filter((m) => m.status === 'ongoing').length;
+  const completed = matches.filter((m) => m.status === 'completed').length;
+
+  const STATS = [
+    { icon: Trophy,       label: 'Total Matches',    value: String(total),     color: 'green',  trend: 'All time'  },
+    { icon: Zap,          label: 'Upcoming Matches',  value: String(upcoming),  color: 'gold',   trend: 'Scheduled' },
+    { icon: Swords,       label: 'Ongoing Matches',   value: String(ongoing),   color: 'orange', trend: 'Live now'  },
+    { icon: CheckCircle2, label: 'Completed Matches', value: String(completed), color: 'blue',   trend: 'Finished'  },
+  ];
+
   return (
     <div className="dashboard">
       {/* Stats row */}
@@ -33,10 +38,10 @@ export default function Dashboard({ onAction }) {
         </div>
       </section>
 
-      {/* Bottom row: quick actions + recent matches */}
+      {/* Bottom row */}
       <div className="dashboard__bottom-row">
         <div className="dashboard__recent-col">
-          <RecentMatches />
+          <RecentMatches matches={matches} />
         </div>
         <div className="dashboard__actions-col">
           <QuickActions actions={QUICK_ACTIONS} onAction={onAction} />
