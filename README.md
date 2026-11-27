@@ -1,21 +1,84 @@
-<<<<<<< HEAD
-# React + Vite
+# 🏏 Cricket Match Organizer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web-based Cricket Match Organizer built using React and Vite. It helps users manage players, create teams, organize matches, track live scores, and view match history.
 
-Currently, two official plugins are available:
+## 🚀 Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Deployed Application:** [https://cricket-match-organizer.onrender.com]
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Dashboard:** Overview of players, teams, and matches.
+- **Player Management:** Add, view, search, and delete players.
+- **Team Management:** Create teams by selecting registered players.
+- **Match Management:** Schedule matches with teams, venue, date, overs, and toss details.
+- **Live Scoring:** Track runs, wickets, overs, and ball-by-ball updates.
+- **Match Results:** Automatically determine the winner after the match ends.
+- **Match History:** View completed matches, scores, winners, and results.
+- **Local Storage:** Persist application data in the browser.
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-=======
-# Cricket-Match-Organizer
-Practicing React fundamentals and React Router to build reusable and efficient frontend components to build cricket match organiser.
->>>>>>> 08fd509b54d6195719d31737ad4d54d8e86da062
+- React.js
+- Vite
+- JavaScript
+- CSS
+- React Router
+- Lucide React
+- Browser Local Storage
+
+## 💻 Run Locally
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/ananyavisen/Cricket-Match-Organizer.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd Cricket-Match-Organizer
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Create a production build:
+
+   ```bash
+   npm run build
+   ```
+
+## 🔐 Login Credentials
+
+This project currently does not implement user authentication or role-based login.
+
+| User Role | Username | Password |
+|---|---|---|
+| Admin | Not applicable | Not applicable |
+| Student | Not applicable | Not applicable |
+
+No login credentials are required to access the application.
+
+## 📌 Important Note
+
+This is a frontend-only application. Application data is stored using browser Local Storage and is not synchronized across different devices or users.
+
+## 👩‍💻 Developer
+
+**Anekvarna**
+**Ananya Singh**
+
+GitHub: 
+https://github.com/Anekvkarn19
+https://github.com/ananyavisen
